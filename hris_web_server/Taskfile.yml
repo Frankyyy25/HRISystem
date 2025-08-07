@@ -1,0 +1,126 @@
+version: "3"
+
+tasks:
+  project:
+    cmds:
+      - docker compose exec -it project sh
+
+  nginx:
+    cmds:
+      - docker compose exec -it nginx sh
+
+  mysql:
+    cmds:
+      - docker compose exec -it mysql sh
+
+  phpmyadmin:
+    cmds:
+      - docker compose exec -it phpmyadmin sh
+
+  vite:
+    cmds:
+      - docker compose exec -it vite sh
+
+  nodejs:
+    cmds:
+      - docker compose exec -it nodejs sh
+
+  composer-install:
+    cmds:
+      - docker compose exec project composer install
+    silent: true
+
+  npm-install:
+    cmds:
+      - docker compose exec project npm install
+    silent: true
+
+  # docker instructions
+  up:
+    cmds:
+      - docker-compose up -d
+
+  down:
+    cmds:
+      - docker-compose down --remove-orphans
+
+  restart:
+    cmds:
+      - docker-compose down --remove-orphans
+      - docker-compose up -d
+
+  build:
+    cmds:
+      - docker-compose up -d --build
+
+  build-no-cache:
+    cmds:
+      - docker-compose build --no-cache
+
+  # npm commands
+  npm-dev:
+    cmds:
+      - docker compose exec nodejs npm run dev
+    silent: true
+
+  # custom commands
+  create-env:
+    cmds:
+      - docker compose exec -it project cp .env.example .env
+    silent: true
+
+  create-setup-env:
+    cmds:
+      - cp .env.example .env
+    silent: true
+
+  project-full-access:
+    cmds:
+      - docker compose exec -it project chmod 777 -R .
+    silent: true
+
+  # artisan commands
+  cache-clear:
+    cmds:
+      - docker compose exec project php artisan cache:clear
+    silent: true
+
+  config-cache:
+    cmds:
+      - docker compose exec project php artisan config:cache
+    silent: true
+
+  migrate:
+    cmds:
+      - docker compose exec project php artisan migrate
+    silent: true
+
+  route-cache:
+    cmds:
+      - docker compose exec project php artisan route:cache
+    silent: true
+
+  route-clear:
+    cmds:
+      - docker compose exec project php artisan route:clear
+    silent: true
+
+  create-link:
+    cmds:
+      - docker compose exec project php artisan storage:link
+    silent: true
+
+  make-controller:
+    cmds:
+      - docker compose exec project php artisan make:controller
+    silent: true
+
+  make-migration:
+    cmds:
+      - docker compose exec project php artisan make:migration
+    silent: true
+
+  make-model:
+    cmds:
+      - docker compose exec project php artisan make:model
+    silent: true

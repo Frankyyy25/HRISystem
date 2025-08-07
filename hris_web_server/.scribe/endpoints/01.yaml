@@ -1,0 +1,160 @@
+name: Common
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: api/common/login
+    metadata:
+      groupName: Common
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Login Auth'
+      description: 'This endpoint is for login authentication for the user.'
+      authenticated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        name: email
+        description: 'The email address of the user. Must be a valid email address.'
+        required: true
+        example: johndoe@mail.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      password:
+        name: password
+        description: 'The password of the user.'
+        required: true
+        example: password123
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      email: johndoe@mail.com
+      password: password123
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: '{"users_data":[],"status":null,"message":null}'
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/common/get-notifications
+    metadata:
+      groupName: Common
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Notifications lists'
+      description: 'This endpoint allows the users to retrieve their notifications.'
+      authenticated: true
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      type:
+        name: type
+        description: 'The type of notifications to retrieve. if not provided, all types will be returned. 1 - for all notifications, 2 - for leave request.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      read_flg:
+        name: read_flg
+        description: 'Filter notifications by read status. 0 for unread, 1 for read. Default value is 0.'
+        required: false
+        example: 0
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      login_token:
+        name: login_token
+        description: 'The login token of the user making the request.'
+        required: false
+        example: OBGWDJ8DN05N4RRMMGG0
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      account_type:
+        name: account_type
+        description: 'Not required. please ignore this field.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      user_id:
+        name: user_id
+        description: 'Not required. please ignore this field.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      employee_id:
+        name: employee_id
+        description: 'Not required. please ignore this field.'
+        required: false
+        example: null
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      type: 1
+      read_flg: 0
+      login_token: OBGWDJ8DN05N4RRMMGG0
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: '{"data":[],"has_next":false,"status":null,"message":null}'
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
